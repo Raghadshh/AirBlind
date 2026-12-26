@@ -1,0 +1,7 @@
+method,metric,change,lower95,upper95,draws
+idw,miss_rate_pp,0.426,-3.193,5.683,5000
+idw,false_alarm_rate_pp,-0.308,-0.558,-0.092,5000
+idw,mae_ppb,-0.623,-0.676,-0.569,5000
+gaussian,miss_rate_pp,2.559,-1.67,9.253,5000
+gaussian,false_alarm_rate_pp,-0.274,-0.549,0.026,5000
+gaussian,mae_ppb,-0.663,-0.715,-0.61,5000

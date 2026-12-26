@@ -65,18 +65,23 @@ def nearest(neighbors):
     return neighbors[0][1]
 
 
-def evaluate(days, locations, estimate=nearest):
+def hidden_sites(days, locations):
     ordered = {s: sorted((distance(p, q), t) for t, q in locations.items()
                          if s != t and p != q) for s, p in locations.items()}
-    metrics = defaultdict(list)
-    sites = defaultdict(set)
     for (metro, day), readings in days.items():
         values = {s: statistics.median(v) for s, v in readings.items()}
         for site, actual in values.items():
-            sites[metro].add(site)
             neighbors = [(d, values[t]) for d, t in ordered[site] if t in values and d > 0]
-            prediction = estimate(neighbors) if neighbors else None
-            metrics[metro].append((actual, prediction))
+            yield metro, day, site, actual, neighbors
+
+
+def evaluate(days, locations, estimate=nearest):
+    metrics = defaultdict(list)
+    sites = defaultdict(set)
+    for metro, day, site, actual, neighbors in hidden_sites(days, locations):
+        sites[metro].add(site)
+        prediction = estimate(neighbors) if neighbors else None
+        metrics[metro].append((actual, prediction))
     for metro, pairs in sorted(metrics.items()):
         valid = [(a, p) for a, p in pairs if p is not None]
         high = sum(a > 70 for a, p in valid)
