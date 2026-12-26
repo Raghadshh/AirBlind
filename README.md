@@ -38,3 +38,9 @@ The script caches the national ZIP in the ignored data folder. I recorded the ar
 ## Next comparison
 
 I will compare nearest-site estimates with distance-weighted averages and spatial interpolation on the same hidden sites. I will track missed high readings alongside false alarms and concentration error. I will reserve 2025 for evaluation after fixing the method on 2024 data.
+
+## Data coverage
+
+I checked 15,988 reported site-days across 45 sites. The quality filters excluded 568, leaving 15,420 for the baseline. I also found 481 dates without a reading between each site's first and last reported dates, summed across sites. These gaps can include scheduled downtime. The records alone cannot establish the reason.
+
+Run `python audit.py` after the baseline to regenerate the [site coverage table](coverage.csv) and [monthly summary](monthly.csv). I calculate monthly percentages over usable site-days, so sites with more reporting days contribute more observations.
