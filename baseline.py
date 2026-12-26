@@ -61,7 +61,11 @@ def distance(a, b):
     return 12742 * math.asin(math.sqrt(h))
 
 
-def evaluate(days, locations):
+def nearest(neighbors):
+    return neighbors[0][1]
+
+
+def evaluate(days, locations, estimate=nearest):
     ordered = {s: sorted((distance(p, q), t) for t, q in locations.items()
                          if s != t and p != q) for s, p in locations.items()}
     metrics = defaultdict(list)
@@ -70,8 +74,9 @@ def evaluate(days, locations):
         values = {s: statistics.median(v) for s, v in readings.items()}
         for site, actual in values.items():
             sites[metro].add(site)
-            neighbor = next((t for _, t in ordered[site] if t in values), None)
-            metrics[metro].append((actual, values.get(neighbor)))
+            neighbors = [(d, values[t]) for d, t in ordered[site] if t in values and d > 0]
+            prediction = estimate(neighbors) if neighbors else None
+            metrics[metro].append((actual, prediction))
     for metro, pairs in sorted(metrics.items()):
         valid = [(a, p) for a, p in pairs if p is not None]
         high = sum(a > 70 for a, p in valid)
@@ -84,12 +89,15 @@ def evaluate(days, locations):
                    mae_ppb=round(statistics.mean(errors), 2) if errors else "")
 
 
-def main():
+def load_data():
     download()
     with zipfile.ZipFile(ARCHIVE) as archive:
         with archive.open(ARCHIVE.with_suffix(".csv").name) as raw:
-            days, locations = read_days(csv.DictReader(io.TextIOWrapper(raw, encoding="latin1")))
-    results = list(evaluate(days, locations))
+            return read_days(csv.DictReader(io.TextIOWrapper(raw, encoding="latin1")))
+
+
+def main():
+    results = list(evaluate(*load_data()))
     if len(results) != len(METROS):
         raise ValueError("Check EPA metro names and filters")
     with open("baseline.csv", "w", newline="") as file:

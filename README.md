@@ -35,9 +35,19 @@ The script caches the national ZIP in the ignored data folder. I recorded the ar
 
 `bb60bb4fd676e94be686af1c2430fcd2fdb5644fce873419ccc752b0e389c12e`
 
-## Next comparison
+## Does averaging nearby monitors help?
 
-I will compare nearest-site estimates with distance-weighted averages and spatial interpolation on the same hidden sites. I will track missed high readings alongside false alarms and concentration error. I will reserve 2025 for evaluation after fixing the method on 2024 data.
+I ran "`python compare.py`" to compare both methods on the same 15,420 site-days. For inverse distance weighting (IDW), I used up to three closest reporting sites and gave each a weight proportional to 1 / distance squared. A monitor twice as far away gets one quarter of the weight.
+
+| Metro | Mean absolute error (ppb) | Missed highs | False alarms |
+|---|---:|---:|---:|
+| DFW | 3.84 to 3.20 | 60 to 61 | 80 to 61 |
+| El Paso | 5.16 to 4.58 | 23 to 23 | 18 to 8 |
+| Houston | 4.43 to 3.81 | 75 to 76 | 101 to 84 |
+
+Each cell shows nearest site first and IDW second. In my [2024 comparison](comparison.csv), IDW reduced false alarms from 199 to 153 and lowered average error in every metro. It missed 160 of 469 high readings, two more than the nearest site. I found no improvement in detecting high days by this measure. The totals alone cannot tell me which individual misses changed.
+
+I will keep 2025 separate until I finish choosing methods on 2024 data.
 
 ## Data coverage
 
