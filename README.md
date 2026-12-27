@@ -71,3 +71,13 @@ I will keep 2025 separate until I finish choosing methods on 2024 data.
 I checked 15,988 daily reports from 45 sites. The quality filters excluded 568, leaving 15,420 for the baseline. I also found 481 dates without a reading between each site's first and last reported dates, summed across sites. These gaps can include scheduled downtime. The records alone cannot establish the reason.
 
 Run `python audit.py` after the baseline to regenerate the [site coverage table](coverage.csv) and [monthly summary](monthly.csv). I calculate monthly percentages over usable daily readings, so sites with more reporting days contribute more observations.
+
+## Where did all three methods miss the same readings?
+
+I went back through the 469 high readings to see how often all three methods missed the same one. That happened 124 times. At 19 of the 45 sites, it happened in at least three different months.
+
+Houston area monitor 48-339-0078 stood out. When I hid it, all three estimates missed 11 of its 17 high readings across six months. That's the most shared misses I found at any one site. The monitor itself recorded those highs.
+
+I used three months as a simple way to look for repeat misses. A few days in one month could all come from the same stretch of weather. I still need another year of data to see if the same sites stand out again.
+
+Run `python site_misses.py` for the [results by site](site_misses.csv). The three method columns count misses. The shared column counts readings all three missed together. I left the percentage blank when there were no high readings to compare.
